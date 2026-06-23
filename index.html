@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BHUMANDAL | Property Lookup</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Montserrat:wght@900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    #map {
+      height: 500px;
+      width: 100%;
+      margin: 20px 0;
+      border-radius: 8px;
+      z-index: 1;
+    }
+    .map-loading {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      font-size: 18px;
+      color: #666;
+      background-color: #f5f5f5;
+      border-radius: 8px;
+    }
+    .map-error {
+      padding: 20px;
+      background-color: #fff3f3;
+      color: #d32f2f;
+      text-align: center;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav-bar">
+    <div class="nav-brand">
+      <a href="index.html" data-translate="headerTitle">BHUMANDAL</a>
+    </div>
+    <div class="nav-menu" id="navMenu">
+      <a href="#intro-section" class="nav-item active" data-translate="home">Home</a>
+      <a href="#search-section" class="nav-item" data-translate="search">Search</a>
+      <a href="#policies-section" class="nav-item" data-translate="policies">Policies</a>
+      <a href="#faq-section" class="nav-item" data-translate="faqs">FAQs</a>
+      <a href="documents.html" class="nav-item" data-translate="support">Support</a>
+    </div>
+    <div class="nav-auth">
+      <a href="login.html" class="nav-button login-btn" data-translate="login">Log in</a>
+      <a href="signup.html" class="nav-button signup-btn" data-translate="signup">Sign up</a>
+    </div>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <header>
+    <h1 data-translate="headerTitle">BHUMANDAL</h1>
+    <p data-translate="headerDescription">Access and verify property information across Maharashtra with our comprehensive land records database.</p>
+    
+    <!-- 3D Model Element -->
+    <div class="model-3d-container">
+      <div class="model-3d" id="property3DModel">
+        <div class="property-plot face front">
+          <div class="plot-details">
+            <span class="plot-id">MH-27-3821</span>
+            <i class="fas fa-map-marker-alt"></i>
+          </div>
+        </div>
+        <div class="property-plot face back">
+          <div class="plot-grid"></div>
+        </div>
+        <div class="property-plot face right">
+          <div class="plot-measurement">
+            <span class="measurement-label">Area</span>
+            <span class="measurement-value">1200 sq.m</span>
+          </div>
+        </div>
+        <div class="property-plot face left">
+          <div class="plot-ownership">
+            <i class="fas fa-user"></i>
+            <span class="ownership-label">Records Available</span>
+          </div>
+        </div>
+        <div class="property-plot face top">
+          <div class="compass">
+            <i class="fas fa-compass"></i>
+          </div>
+        </div>
+        <div class="property-plot face bottom">
+          <div class="plot-terrain"></div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="floating-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="intro-section" id="intro-section">
+      <div class="intro-text">
+        <span class="intro-tagline">Maharashtra's Premier Land Records System</span>
+        <h2 data-translate="introTitle">Simplifying Land Record Management</h2>
+        <p class="intro-description" data-translate="introDescription">Our comprehensive platform provides easy access to Maharashtra's land records, helping property owners, buyers, and officials make informed decisions with confidence.</p>
+        <div class="intro-buttons">
+          <a href="#search-section" class="btn btn-primary"><i class="fas fa-search"></i> Search Properties</a>
+          <a href="documents.html" class="btn btn-secondary"><i class="fas fa-file-alt"></i> View Documents</a>
+        </div>
+      </div>
+      
+      <div class="intro-grid">
+        <div class="intro-card">
+          <div class="intro-icon">🔍</div>
+          <h3 data-translate="smartSearchTitle">Smart Property Search</h3>
+          <p data-translate="smartSearchDesc">Find property details through multiple search options:</p>
+          <ul class="feature-list">
+            <li>Property ID lookup</li>
+            <li>Owner name search</li>
+            <li>Address-based search</li>
+            <li>Registration number verification</li>
+          </ul>
+        </div>
+        
+        <div class="intro-card">
+          <div class="intro-icon">📍</div>
+          <h3 data-translate="mappingTitle">Interactive Mapping</h3>
+          <p data-translate="mappingDesc">Explore properties with advanced mapping features:</p>
+          <ul class="feature-list">
+            <li>Visual property location</li>
+            <li>Area boundary visualization</li>
+            <li>Nearby landmark identification</li>
+            <li>Distance measurement tools</li>
+          </ul>
+        </div>
+        
+        <div class="intro-card">
+          <div class="intro-icon">📄</div>
+          <h3 data-translate="docsTitle">Official Documentation</h3>
+          <p data-translate="docsDesc">Access vital property documents including:</p>
+          <ul class="feature-list">
+            <li>Property cards (7/12 extracts)</li>
+            <li>Title certificates</li>
+            <li>Tax assessment records</li>
+            <li>Historical transactions</li>
+          </ul>
+        </div>
+        
+        <div class="intro-card">
+          <div class="intro-icon">⚡</div>
+          <h3 data-translate="liveInfoTitle">Live Information</h3>
+          <p data-translate="liveInfoDesc">Stay updated with real-time data:</p>
+          <ul class="feature-list">
+            <li>Property status updates</li>
+            <li>Recent transactions</li>
+            <li>Market value changes</li>
+            <li>Ownership transfers</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider">
+      <div class="divider-line"></div>
+      <div class="divider-icon"><i class="fas fa-search"></i></div>
+      <div class="divider-line"></div>
+    </div>
+
+    <section class="search-section" id="search-section">
+      <div class="search-container">
+        <div class="filter-sidebar">
+          <h3 data-translate="filterProperties">Filter Properties</h3>
+          
+          <div class="filter-group">
+            <h4 data-translate="zoneType">Zone Type</h4>
+            <div class="filter-options">
+              <label><input type="checkbox" name="zone_type" value="Urban"><span data-translate="urban">Urban</span></label>
+              <label><input type="checkbox" name="zone_type" value="Rural"><span data-translate="rural">Rural</span></label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h4 data-translate="propertyType">Property Type</h4>
+            <div class="filter-options">
+              <label><input type="checkbox" name="property_type" value="Residential"><span data-translate="residential">Residential</span></label>
+              <label><input type="checkbox" name="property_type" value="Commercial"><span data-translate="commercial">Commercial</span></label>
+              <label><input type="checkbox" name="property_type" value="Industrial"><span data-translate="industrial">Industrial</span></label>
+              <label><input type="checkbox" name="property_type" value="Agricultural"><span data-translate="agricultural">Agricultural</span></label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h4 data-translate="ownership">Ownership</h4>
+            <div class="filter-options">
+              <label><input type="checkbox" name="ownership" value="Private"><span data-translate="private">Private</span></label>
+              <label><input type="checkbox" name="ownership" value="Public"><span data-translate="public">Public</span></label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h4 data-translate="landUse">Land Use</h4>
+            <div class="filter-options">
+              <label><input type="checkbox" name="land_use" value="Agricultural"><span data-translate="agricultural">Agricultural</span></label>
+              <label><input type="checkbox" name="land_use" value="Non-Agricultural"><span data-translate="nonAgricultural">Non-Agricultural</span></label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h4 data-translate="developmentStatus">Development Status</h4>
+            <div class="filter-options">
+              <label><input type="checkbox" name="development_status" value="Developed"><span data-translate="developed">Developed</span></label>
+              <label><input type="checkbox" name="development_status" value="Undeveloped"><span data-translate="undeveloped">Undeveloped</span></label>
+              <label><input type="checkbox" name="development_status" value="Cultivated"><span data-translate="cultivated">Cultivated</span></label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h4 data-translate="landRating">Land Rating</h4>
+            <div class="filter-options rating-options">
+              <label><input type="radio" name="land_rating" value="premium"><span data-translate="ratingPremium">Premium (A+)</span></label>
+              <label><input type="radio" name="land_rating" value="high"><span data-translate="ratingHigh">High (A)</span></label>
+              <label><input type="radio" name="land_rating" value="medium"><span data-translate="ratingMedium">Medium (B)</span></label>
+              <label><input type="radio" name="land_rating" value="standard"><span data-translate="ratingStandard">Standard (C)</span></label>
+            </div>
+          </div>
+
+          <button type="button" class="clear-filters-button" data-translate="clearFilters">Clear Filters</button>
+        </div>
+
+        <form class="search-form" id="lookupForm">
+          <div class="form-header">
+            <h2 data-translate="searchTitle">Property Search</h2>
+            <p data-translate="searchDescription">Enter details to search for a property</p>
+          </div>
+          <div class="form-group">
+            <label for="propertyId" data-translate="propertyId">Property ID</label>
+            <input type="text" id="propertyId" data-translate="propertyId" placeholder="Enter Property ID">
+          </div>
+          
+          <div class="form-group">
+            <label for="ownerName" data-translate="ownerName">Owner's Name</label>
+            <input type="text" id="ownerName" data-translate="ownerName" placeholder="Enter Owner's Name">
+          </div>
+          
+          <div class="form-group">
+            <label for="district" data-translate="district">District</label>
+            <input type="text" id="district" data-translate="district" placeholder="Enter District">
+          </div>
+          
+          <div class="form-group">
+            <label for="taluka" data-translate="taluka">Taluka</label>
+            <input type="text" id="taluka" data-translate="taluka" placeholder="Enter Taluka">
+          </div>
+          
+          <div class="form-group">
+            <label for="village" data-translate="village">Village</label>
+            <input type="text" id="village" data-translate="village" placeholder="Enter Village">
+          </div>
+          
+          <div class="form-group">
+            <label for="surveyNumber" data-translate="surveyNumber">Survey Number</label>
+            <input type="text" id="surveyNumber" data-translate="surveyNumber" placeholder="Enter Survey Number">
+          </div>
+          
+          <div class="form-group">
+            <label for="gatNumber" data-translate="gatNumber">Gat Number</label>
+            <input type="text" id="gatNumber" data-translate="gatNumber" placeholder="Enter Gat Number">
+          </div>
+          
+          <div class="form-group">
+            <label for="regNumber" data-translate="regNumber">Registration Number</label>
+            <input type="text" id="regNumber" data-translate="regNumber" placeholder="Enter Registration Number">
+          </div>
+          
+          <div class="form-actions">
+            <button type="submit" class="search-button" data-translate="searchButton">Search Property</button>
+            <button type="button" class="reset-button" data-translate="resetButton">Reset</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <div class="section-divider">
+      <div class="divider-line"></div>
+      <div class="divider-icon"><i class="fas fa-map-marker-alt"></i></div>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="results" id="results">
+      <!-- Search results will appear here -->
+    </div>
+
+    <div id="map">
+      <div class="map-loading">Loading map...</div>
+    </div>
+
+    <div class="section-divider">
+      <div class="divider-line"></div>
+      <div class="divider-icon"><i class="fas fa-file-contract"></i></div>
+      <div class="divider-line"></div>
+    </div>
+
+    <section class="policies-section" id="policies-section">
+      <div class="section-header">
+        <h2 data-translate="policiesTitle">Government Policies</h2>
+        <p data-translate="policiesDescription">Important policies and regulations related to land records in Maharashtra</p>
+      </div>
+      
+      <div class="policies-grid">
+        <div class="policy-card">
+          <div class="policy-icon">📜</div>
+          <h3 data-translate="landRevenueTitle">Maharashtra Land Revenue Code</h3>
+          <p data-translate="landRevenueDesc">Comprehensive legislation governing land administration, revenue assessment, and record maintenance in Maharashtra.</p>
+          <ul class="policy-points">
+            <li>Rights and responsibilities of landowners</li>
+            <li>Land revenue assessment procedures</li>
+            <li>Maintenance of land records</li>
+          </ul>
+        </div>
+
+        <div class="policy-card">
+          <div class="policy-icon">⚖️</div>
+          <h3 data-translate="registrationTitle">Property Registration Act</h3>
+          <p data-translate="registrationDesc">Guidelines for property registration, transfer of ownership, and documentation requirements.</p>
+          <ul class="policy-points">
+            <li>Registration procedures</li>
+            <li>Required documentation</li>
+            <li>Fee structure and stamps</li>
+          </ul>
+        </div>
+
+        <div class="policy-card">
+          <div class="policy-icon">🌿</div>
+          <h3 data-translate="agriculturalTitle">Agricultural Land Regulations</h3>
+          <p data-translate="agriculturalDesc">Policies governing agricultural land usage, transfers, and restrictions.</p>
+          <ul class="policy-points">
+            <li>Land use conversion rules</li>
+            <li>Agricultural land ceiling</li>
+            <li>Tenancy regulations</li>
+          </ul>
+        </div>
+
+        <div class="policy-card">
+          <div class="policy-icon">🏗️</div>
+          <h3 data-translate="urbanTitle">Urban Land Development</h3>
+          <p data-translate="urbanDesc">Regulations for urban land development and construction guidelines.</p>
+          <ul class="policy-points">
+            <li>Development control rules</li>
+            <li>Building permissions</li>
+            <li>Zoning regulations</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="section-divider">
+    <div class="divider-line"></div>
+    <div class="divider-icon"><i class="fas fa-question-circle"></i></div>
+    <div class="divider-line"></div>
+  </div>
+
+  <section class="faq-section" id="faq-section">
+    <div class="section-header">
+      <h2 data-translate="faqTitle">Frequently Asked Questions</h2>
+      <p data-translate="faqDescription">Find answers to common questions about land records and property searches</p>
+    </div>
+
+    <div class="faq-grid">
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3 data-translate="faq1Title">How can I verify property ownership?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer" data-translate="faq1Answer">
+          You can verify property ownership by searching the property details using our platform, checking the 7/12 extract, and reviewing the mutation history. For complete verification, we recommend cross-referencing with official records at your local revenue office.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3 data-translate="faq2Title">How often are land records updated?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer" data-translate="faq2Answer">
+          Land records are updated regularly as changes occur, such as property transfers, mutations, or any modifications in property details. The updates are typically reflected within 24-48 hours of official processing.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3 data-translate="faq3Title">What is a mutation entry?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer" data-translate="faq3Answer">
+          A mutation entry is an official record of any change in property ownership or details. This includes transfer of ownership, division of property, or any changes in the property's characteristics that are recorded in government records.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4 data-translate="aboutUs">About Us</h4>
+        <p data-translate="aboutDescription">BHUMANDAL is the official platform for accessing and verifying property records across Maharashtra state. We're committed to bringing transparency and efficiency to land record management.</p>
+      </div>
+      
+      <div class="footer-section">
+        <h4 data-translate="quickLinks">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#search-section" data-translate="propertySearch"><i class="fas fa-search"></i>Property Search</a></li>
+          <li><a href="documents.html" data-translate="support"><i class="fas fa-file-alt"></i>Support</a></li>
+          <li><a href="#about" data-translate="aboutService"><i class="fas fa-info-circle"></i>About Service</a></li>
+          <li><a href="#help" data-translate="helpSupport"><i class="fas fa-question-circle"></i>Help & Support</a></li>
+          <li><a href="#faq-section" data-translate="faqs"><i class="fas fa-clipboard-list"></i>FAQs</a></li>
+          <li><a href="#privacy" data-translate="privacyPolicy"><i class="fas fa-shield-alt"></i>Privacy Policy</a></li>
+          <li><a href="#terms" data-translate="termsOfUse"><i class="fas fa-file-contract"></i>Terms of Use</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h4 data-translate="contactInfo">Contact Info</h4>
+        <div class="footer-contact">
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span data-translate="address">Revenue Department, Maharashtra</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone-alt"></i>
+            <span data-translate="phone">Toll Free: 1800-123-1234</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <span data-translate="email">support@mahabhulekh.in</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-clock"></i>
+            <span data-translate="workingHours">Mon - Sat: 9:00 AM - 6:00 PM</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-section">
+        <h4 data-translate="connectWithUs">Connect With Us</h4>
+        <div class="social-links">
+          <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+        <h4 style="margin-top: 1.5rem;" data-translate="downloadApp">Download Our App</h4>
+        <div class="footer-contact">
+          <div class="contact-item">
+            <i class="fab fa-google-play"></i>
+            <a href="#" style="color: inherit;" data-translate="playStore">Get it on Play Store</a>
+          </div>
+          <div class="contact-item">
+            <i class="fab fa-apple"></i>
+            <a href="#" style="color: inherit;" data-translate="appStore">Download on App Store</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <div class="language-selector">
+        <select aria-label="Change Language" class="language-select">
+          <option value="en">English</option>
+          <option value="mr">मराठी</option>
+          <option value="hi">हिंदी</option>
+          <option value="gu">ગુજરાતી</option>
+        </select>
+      </div>
+      <p data-translate="copyright">© 2025 BHUMANDAL. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="translations.js"></script>
+  <script src="index-auth.js"></script>
+  <script src="script.js"></script>
+
+  <!-- AI Assistant Ball and Chat Window -->
+  <div id="ai-assistant-ball" title="AI Assistance">
+    <span class="ai-ball-icon">🤖</span>
+  </div>
+  <div id="ai-chat-window" class="ai-chat-closed">
+    <div class="ai-chat-header">
+      <span>AI Assistant</span>
+      <button id="ai-chat-close" title="Close">&times;</button>
+    </div>
+    <div class="ai-chat-messages" id="ai-chat-messages"></div>
+    <form id="ai-chat-form">
+      <input type="text" id="ai-chat-input" placeholder="Ask me anything..." autocomplete="off" required />
+      <button type="submit" title="Send">&#9658;</button>
+    </form>
+  </div>
+</body>
+</html>

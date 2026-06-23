@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Map Test</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        #test-map {
+            height: 500px;
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f5f5f5;
+            border-radius: 4px;
+        }
+        .marker-info {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Leaflet Map Test</h1>
+        
+        <div class="buttons">
+            <button id="init-map">Initialize Map</button>
+            <button id="add-marker">Add Marker at Maharashtra</button>
+            <button id="add-random-marker">Add Random Marker</button>
+            <button id="reset-map">Reset Map</button>
+        </div>
+        
+        <div id="test-map"></div>
+        
+        <div class="status" id="status">Status: Ready to test map</div>
+        
+        <div class="marker-info" id="marker-info"></div>
+    </div>
+    
+    <script>
+        // Variables to store map and markers
+        let testMap;
+        let testMarkers = [];
+        
+        // Initialize map function
+        function initTestMap() {
+            try {
+                document.getElementById('status').textContent = 'Status: Initializing map...';
+                
+                // Create the map
+                testMap = L.map('test-map').setView([19.7515, 75.7139], 7);
+                
+                // Add the tile layer
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                    maxZoom: 19
+                }).addTo(testMap);
+                
+                document.getElementById('status').textContent = 'Status: Map initialized successfully!';
+            } catch (error) {
+                document.getElementById('status').textContent = `Status: Error initializing map - ${error.message}`;
+                console.error('Map initialization error:', error);
+            }
+        }
+        
+        // Add marker at Maharashtra
+        function addMaharashtraMarker() {
+            if (!testMap) {
+                document.getElementById('status').textContent = 'Status: Map not initialized yet. Click "Initialize Map" first.';
+                return;
+            }
+            
+            try {
+                const maharashtraCenter = [19.7515, 75.7139];
+                const marker = L.marker(maharashtraCenter).addTo(testMap);
+                marker.bindPopup('Maharashtra, India').openPopup();
+                testMarkers.push(marker);
+                
+                // Center map
+                testMap.setView(maharashtraCenter, 7);
+                
+                document.getElementById('status').textContent = 'Status: Marker added at Maharashtra';
+                document.getElementById('marker-info').textContent = `Marker added at: ${maharashtraCenter[0]}, ${maharashtraCenter[1]}`;
+            } catch (error) {
+                document.getElementById('status').textContent = `Status: Error adding marker - ${error.message}`;
+                console.error('Add marker error:', error);
+            }
+        }
+        
+        // Add random marker
+        function addRandomMarker() {
+            if (!testMap) {
+                document.getElementById('status').textContent = 'Status: Map not initialized yet. Click "Initialize Map" first.';
+                return;
+            }
+            
+            try {
+                // Random location near Maharashtra
+                const lat = 19.7515 + (Math.random() - 0.5) * 2;
+                const lng = 75.7139 + (Math.random() - 0.5) * 2;
+                
+                const marker = L.marker([lat, lng]).addTo(testMap);
+                marker.bindPopup(`Random location: ${lat.toFixed(4)}, ${lng.toFixed(4)}`).openPopup();
+                testMarkers.push(marker);
+                
+                // Center map
+                testMap.setView([lat, lng], 10);
+                
+                document.getElementById('status').textContent = 'Status: Random marker added';
+                document.getElementById('marker-info').textContent = `Marker added at: ${lat.toFixed(4)}, ${lng.toFixed(4)}`;
+            } catch (error) {
+                document.getElementById('status').textContent = `Status: Error adding random marker - ${error.message}`;
+                console.error('Add random marker error:', error);
+            }
+        }
+        
+        // Reset map
+        function resetMap() {
+            if (!testMap) {
+                document.getElementById('status').textContent = 'Status: Map not initialized yet. Click "Initialize Map" first.';
+                return;
+            }
+            
+            try {
+                // Remove all markers
+                testMarkers.forEach(marker => testMap.removeLayer(marker));
+                testMarkers = [];
+                
+                // Reset view
+                testMap.setView([19.7515, 75.7139], 7);
+                
+                document.getElementById('status').textContent = 'Status: Map reset';
+                document.getElementById('marker-info').textContent = '';
+            } catch (error) {
+                document.getElementById('status').textContent = `Status: Error resetting map - ${error.message}`;
+                console.error('Reset map error:', error);
+            }
+        }
+        
+        // Add event listeners
+        document.getElementById('init-map').addEventListener('click', initTestMap);
+        document.getElementById('add-marker').addEventListener('click', addMaharashtraMarker);
+        document.getElementById('add-random-marker').addEventListener('click', addRandomMarker);
+        document.getElementById('reset-map').addEventListener('click', resetMap);
+    </script>
+</body>
+</html> 

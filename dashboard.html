@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BHUMANDAL | User Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="nav-brand">
+            <a href="index.html">BHUMANDAL</a>
+        </div>
+        <div class="nav-auth">
+            <!-- This will be dynamically updated by the updateAuthUI function -->
+        </div>
+    </nav>
+
+
+    <div class="dashboard-container">
+        <div class="dashboard-sidebar">
+            <div class="user-profile">
+                <div class="profile-img">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <h3 id="user-fullname">Welcome, User</h3>
+            </div>
+            <ul class="dashboard-menu">
+                <li class="active"><a href="#overview"><i class="fas fa-home"></i> Overview</a></li>
+                <li><a href="#saved-properties"><i class="fas fa-bookmark"></i> Saved Properties</a></li>
+                <li><a href="#recent-searches"><i class="fas fa-search"></i> Recent Searches</a></li>
+                <li><a href="#account-settings"><i class="fas fa-cog"></i> Account Settings</a></li>
+                <li><a href="#notifications"><i class="fas fa-bell"></i> Notifications</a></li>
+                <li><a href="#" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+
+        <div class="dashboard-content">
+            <section id="overview" class="dashboard-section active">
+                <h2>Dashboard Overview</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-bookmark"></i></div>
+                        <div class="stat-info">
+                            <h3>Saved Properties</h3>
+                            <p class="stat-number">4</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-search"></i></div>
+                        <div class="stat-info">
+                            <h3>Recent Searches</h3>
+                            <p class="stat-number">12</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-bell"></i></div>
+                        <div class="stat-info">
+                            <h3>Notifications</h3>
+                            <p class="stat-number">3</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-file-alt"></i></div>
+                        <div class="stat-info">
+                            <h3>Saved Documents</h3>
+                            <p class="stat-number">7</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-activity">
+                    <h3>Recent Activity</h3>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon"><i class="fas fa-search"></i></div>
+                            <div class="activity-info">
+                                <p class="activity-title">Searched for property in Pune</p>
+                                <p class="activity-time">2 hours ago</p>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon"><i class="fas fa-bookmark"></i></div>
+                            <div class="activity-info">
+                                <p class="activity-title">Saved property #MH1234567</p>
+                                <p class="activity-time">Yesterday</p>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon"><i class="fas fa-file-download"></i></div>
+                            <div class="activity-info">
+                                <p class="activity-title">Downloaded 7/12 extract</p>
+                                <p class="activity-time">3 days ago</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Other dashboard sections would go here -->
+        </div>
+    </div>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4 data-translate="aboutUs">About Us</h4>
+        <p data-translate="aboutDescription">BHUMANDAL is the official platform for accessing and verifying property records across Maharashtra state. We're committed to bringing transparency and efficiency to land record management.</p>
+      </div>
+      
+      <div class="footer-section">
+        <h4 data-translate="quickLinks">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#search" data-translate="propertySearch"><i class="fas fa-search"></i>Property Search</a></li>
+          <li><a href="#about" data-translate="aboutService"><i class="fas fa-info-circle"></i>About Service</a></li>
+          <li><a href="#help" data-translate="helpSupport"><i class="fas fa-question-circle"></i>Help & Support</a></li>
+          <li><a href="#faq" data-translate="faqs"><i class="fas fa-clipboard-list"></i>FAQs</a></li>
+          <li><a href="#privacy" data-translate="privacyPolicy"><i class="fas fa-shield-alt"></i>Privacy Policy</a></li>
+          <li><a href="#terms" data-translate="termsOfUse"><i class="fas fa-file-contract"></i>Terms of Use</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h4 data-translate="contactInfo">Contact Info</h4>
+        <div class="footer-contact">
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span data-translate="address">Revenue Department, Maharashtra</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone-alt"></i>
+            <span data-translate="phone">Toll Free: 1800-123-1234</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <span data-translate="email">support@mahabhulekh.in</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-clock"></i>
+            <span data-translate="workingHours">Mon - Sat: 9:00 AM - 6:00 PM</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-section">
+        <h4 data-translate="connectWithUs">Connect With Us</h4>
+        <div class="social-links">
+          <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+        <h4 style="margin-top: 1.5rem;" data-translate="downloadApp">Download Our App</h4>
+        <div class="footer-contact">
+          <div class="contact-item">
+            <i class="fab fa-google-play"></i>
+            <a href="#" style="color: inherit;" data-translate="playStore">Get it on Play Store</a>
+          </div>
+          <div class="contact-item">
+            <i class="fab fa-apple"></i>
+            <a href="#" style="color: inherit;" data-translate="appStore">Download on App Store</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <div class="language-selector">
+        <select aria-label="Change Language" class="language-select">
+          <option value="en">English</option>
+          <option value="mr">मराठी</option>
+          <option value="hi">हिंदी</option>
+          <option value="gu">ગુજરાતી</option>
+        </select>
+      </div>
+      <p data-translate="copyright">© 2025 BHUMANDAL. All rights reserved.</p>
+    </div>
+  </footer>
+
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

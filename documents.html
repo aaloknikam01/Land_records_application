@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BHUMANDAL | Documents</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .documents-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    
+    .document-card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    .document-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .document-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+    
+    .document-title {
+      font-size: 1.25rem;
+      color: #001f3f;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    
+    .document-download {
+      padding: 0.5rem 1rem;
+      background-color: #0074D9;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 500;
+      transition: background-color 0.2s;
+      text-decoration: none;
+    }
+    
+    .document-download:hover {
+      background-color: #005fa3;
+    }
+    
+    .document-icon {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 50px;
+      height: 50px;
+      background-color: #e9f5ff;
+      border-radius: 8px;
+      margin-right: 1rem;
+      color: #0074D9;
+      font-size: 1.5rem;
+    }
+    
+    .document-details {
+      display: flex;
+      margin-bottom: 0.75rem;
+    }
+    
+    .document-info {
+      flex: 1;
+    }
+    
+    .document-meta {
+      display: flex;
+      margin-bottom: 0.75rem;
+      color: #666;
+      font-size: 0.9rem;
+    }
+    
+    .meta-item {
+      display: flex;
+      align-items: center;
+      margin-right: 1.5rem;
+    }
+    
+    .meta-item i {
+      margin-right: 0.5rem;
+      color: #0074D9;
+    }
+    
+    .document-description {
+      color: #444;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+    
+    .document-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    
+    .document-tag {
+      background-color: #f0f5ff;
+      color: #0074D9;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    
+    .documents-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    
+    .documents-header h2 {
+      color: #001f3f;
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    
+    .documents-header p {
+      color: #555;
+      font-size: 1.1rem;
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+    
+    @media (max-width: 768px) {
+      .document-header {
+        flex-direction: column;
+      }
+      
+      .document-download {
+        margin-top: 1rem;
+        width: 100%;
+        justify-content: center;
+      }
+    }
+    
+    /* Video section styles */
+    .video-section {
+      background-color: #f8f9fa;
+      padding: 4rem 0;
+      margin-bottom: 2rem;
+    }
+    
+    .video-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    
+    .video-title {
+      color: #001f3f;
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+    
+    .video-description {
+      color: #555;
+      font-size: 1.1rem;
+      max-width: 800px;
+      margin: 0 auto 2rem;
+      line-height: 1.6;
+    }
+    
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%; /* 16:9 aspect ratio */
+      height: 0;
+      overflow: hidden;
+      max-width: 850px;
+      margin: 0 auto;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+    
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav-bar">
+    <div class="nav-brand">
+      <a href="index.html" data-translate="headerTitle">BHUMANDAL</a>
+    </div>
+    <div class="nav-menu" id="navMenu">
+      <a href="index.html#intro-section" class="nav-item" data-translate="home">Home</a>
+      <a href="index.html#search-section" class="nav-item" data-translate="search">Search</a>
+      <a href="index.html#policies-section" class="nav-item" data-translate="policies">Policies</a>
+      <a href="index.html#faq-section" class="nav-item" data-translate="faqs">FAQs</a>
+      <a href="documents.html" class="nav-item active" data-translate="support">Support</a>
+    </div>
+    <div class="nav-auth">
+      <a href="login.html" class="nav-button login-btn" data-translate="login">Log in</a>
+      <a href="signup.html" class="nav-button signup-btn" data-translate="signup">Sign up</a>
+    </div>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <header>
+    <h1 data-translate="documentsTitle">Documents & Forms</h1>
+    <p data-translate="documentsDescription">Access essential forms, guidelines, and official documents related to land records in Maharashtra.</p>
+  </header>
+
+  <section class="video-section">
+    <div class="video-container">
+      <h2 class="video-title">Video Guide: Understanding Land Record Documentation</h2>
+      <p class="video-description">Watch this comprehensive video guide to understand the process of obtaining, verifying, and using land record documents in Maharashtra. Learn about the importance of proper documentation and how to navigate the system efficiently.</p>
+      <div class="video-wrapper">
+        <iframe src="https://www.youtube.com/embed/OVnVyLzdN5o?si=xsxZhXoUkfA8jw6C" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="documents-container">
+    <div class="documents-header">
+      <h2>Essential Land Record Documents</h2>
+      <p>Browse and download official forms, applications, and informational documents required for various land-related procedures in Maharashtra. All documents are provided in PDF format for easy printing and reference.</p>
+    </div>
+
+    <div class="document-card">
+      <div class="document-details">
+        <div class="document-icon">
+          <i class="fas fa-file-alt"></i>
+        </div>
+        <div class="document-info">
+          <div class="document-header">
+            <h3 class="document-title">7/12 Extract Application Form</h3>
+            <a href="#" class="document-download">
+              <i class="fas fa-download"></i> Download
+            </a>
+          </div>
+          <div class="document-meta">
+            <div class="meta-item">
+              <i class="fas fa-file-pdf"></i> PDF (2.3 MB)
+            </div>
+            <div class="meta-item">
+              <i class="fas fa-calendar-alt"></i> Updated: Jan 2023
+            </div>
+            <div class="meta-item">
+              <i class="fas fa-download"></i> 12,584 downloads
+            </div>
+          </div>
+          <p class="document-description">
+            The 7/12 Extract is a crucial land record document that provides details about land ownership, area, assessment, and crop details. This application form is required to request an official copy of the 7/12 Extract from your local revenue office. The document includes instructions on how to fill out the form and the required supporting documentation.
+          </p>
+          <div class="document-tags">
+            <span class="document-tag">Official Form</span>
+            <span class="document-tag">Land Record</span>
+            <span class="document-tag">Revenue Department</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="document-card">
+      <div class="document-details">
+        <div class="document-icon">
+          <i class="fas fa-file-signature"></i>
+        </div>
+        <div class="document-info">
+          <div class="document-header">
+            <h3 class="document-title">Property Card Application</h3>
+            <a href="#" class="document-download">
+              <i class="fas fa-download"></i> Download
+            </a>
+          </div>
+          <div class="document-meta">
+            <div class="meta-item">
+              <i class="fas fa-file-pdf"></i> PDF (1.8 MB)
+            </div>
+            <div class="meta-item">
+              <i class="fas fa-calendar-alt"></i> Updated: Mar 2023
+            </div>
+            <div class="meta-item">
+              <i class="fas fa-download"></i> 9,721 downloads
+            </div>
+          </div>
+          <p class="document-description">
+            The Property Card (Form 8A) is the urban equivalent of the 7/12 Extract, containing details of property ownership in urban areas. This application form is used to request a new property card or a certified copy of an existing one. The form includes sections for applicant details, property information, and purpose of application.
+          </p>
+          <div class="document-tags">
+            <span class="document-tag">Official Form</span>
+            <span class="document-tag">Urban Property</span>
+            <span class="document-tag">City Survey</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="document-card">
+      <div class="document-details">
+        <div class="document-icon">
+          <i class="fas fa-exchange-alt"></i>
+        </div>
+        <div class="document-info">
+          <div class="document-header">
+            <h3 class="document-title">Mutation Application Form</h3>
+            <a href="#" class="document-download">
+              <i class="fas fa-download"></i> Download
+            </a>
+          </div>
+          <div class="document-meta">
+            <div class="meta-item">
+              <i class="fas fa-file-pdf"></i> PDF (2.5 MB)
+            </div>
+            <div class="meta-item">
+              <i class="fas fa-calendar-alt"></i> Updated: Apr 2023
+            </div>
+            <div class="meta-item">
+              <i class="fas fa-download"></i> 15,932 downloads
+            </div>
+          </div>
+          <p class="document-description">
+            Mutation is the process of transferring property ownership in revenue records. This form is required when property changes hands through sale, inheritance, gift, or other means. The comprehensive application includes sections for details of the current owner, new owner, property description, and the basis of transfer. Also includes a checklist of supporting documents to be submitted.
+          </p>
+          <div class="document-tags">
+            <span class="document-tag">Official Form</span>
+            <span class="document-tag">Property Transfer</span>
+            <span class="document-tag">Revenue Record</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="document-card">
+      <div class="document-details">
+        <div class="document-icon">
+          <i class="fas fa-building"></i>
+        </div>
+        <div class="document-info">
+          <div class="document-header">
+            <h3 class="document-title">Land Use Conversion Guidelines</h3>
+            <a href="#" class="document-download">
+              <i class="fas fa-download"></i> Download
+            </a>
+          </div>
+          <div class="document-meta">
+            <div class="meta-item">
+              <i class="fas fa-file-pdf"></i> PDF (4.1 MB)
+            </div>
+            <div class="meta-item">
+              <i class="fas fa-calendar-alt"></i> Updated: Feb 2023
+            </div>
+            <div class="meta-item">
+              <i class="fas fa-download"></i> 7,845 downloads
+            </div>
+          </div>
+          <p class="document-description">
+            Comprehensive guidelines for converting agricultural land to non-agricultural purposes in Maharashtra. This document details the entire process, eligibility criteria, applicable fees, and required permissions from various authorities. Includes specific sections on residential, commercial, and industrial conversions, along with environmental considerations and zoning regulations.
+          </p>
+          <div class="document-tags">
+            <span class="document-tag">Guidelines</span>
+            <span class="document-tag">NA Conversion</span>
+            <span class="document-tag">Land Use</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="document-card">
+      <div class="document-details">
+        <div class="document-icon">
+          <i class="fas fa-home"></i>
+        </div>
+        <div class="document-info">
+          <div class="document-header">
+            <h3 class="document-title">Property Registration Procedure Manual</h3>
+            <a href="#" class="document-download">
+              <i class="fas fa-download"></i> Download
+            </a>
+          </div>
+          <div class="document-meta">
+            <div class="meta-item">
+              <i class="fas fa-file-pdf"></i> PDF (5.2 MB)
+            </div>
+            <div class="meta-item">
+              <i class="fas fa-calendar-alt"></i> Updated: May 2023
+            </div>
+            <div class="meta-item">
+              <i class="fas fa-download"></i> 10,651 downloads
+            </div>
+          </div>
+          <p class="document-description">
+            A step-by-step guide to property registration in Maharashtra. This manual covers the entire process from document preparation to final registration, including information on stamp duty, registration fees, and required documents. Also includes sections on online registration procedures, appointment scheduling, and biometric verification.
+          </p>
+          <div class="document-tags">
+            <span class="document-tag">Manual</span>
+            <span class="document-tag">Registration</span>
+            <span class="document-tag">Property Transfer</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="document-card">
+      <div class="document-details">
+        <div class="document-icon">
+          <i class="fas fa-tractor"></i>
+        </div>
+        <div class="document-info">
+          <div class="document-header">
+            <h3 class="document-title">Agricultural Land Ceiling Exemption Form</h3>
+            <a href="#" class="document-download">
+              <i class="fas fa-download"></i> Download
+            </a>
+          </div>
+          <div class="document-meta">
+            <div class="meta-item">
+              <i class="fas fa-file-pdf"></i> PDF (1.9 MB)
+            </div>
+            <div class="meta-item">
+              <i class="fas fa-calendar-alt"></i> Updated: Nov 2022
+            </div>
+            <div class="meta-item">
+              <i class="fas fa-download"></i> 3,427 downloads
+            </div>
+          </div>
+          <p class="document-description">
+            Application form for seeking exemption from agricultural land ceiling provisions under the Maharashtra Agricultural Lands (Ceiling on Holdings) Act. This document includes sections for applicant details, land information, purpose of exemption, and planned land use. Also covers the eligibility criteria and supporting documents required for various types of exemptions.
+          </p>
+          <div class="document-tags">
+            <span class="document-tag">Official Form</span>
+            <span class="document-tag">Agricultural</span>
+            <span class="document-tag">Land Ceiling</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="document-card">
+      <div class="document-details">
+        <div class="document-icon">
+          <i class="fas fa-map-marked-alt"></i>
+        </div>
+        <div class="document-info">
+          <div class="document-header">
+            <h3 class="document-title">Land Survey Verification Request Form</h3>
+            <a href="#" class="document-download">
+              <i class="fas fa-download"></i> Download
+            </a>
+          </div>
+          <div class="document-meta">
+            <div class="meta-item">
+              <i class="fas fa-file-pdf"></i> PDF (1.5 MB)
+            </div>
+            <div class="meta-item">
+              <i class="fas fa-calendar-alt"></i> Updated: Jan 2023
+            </div>
+            <div class="meta-item">
+              <i class="fas fa-download"></i> 6,214 downloads
+            </div>
+          </div>
+          <p class="document-description">
+            Form to request verification of land boundaries and survey marks by the government surveyor. This document is essential for resolving boundary disputes, confirming property dimensions before construction, or verifying land area before purchase. The form includes fields for property identification, reason for survey, and preferred inspection dates.
+          </p>
+          <div class="document-tags">
+            <span class="document-tag">Official Form</span>
+            <span class="document-tag">Land Survey</span>
+            <span class="document-tag">Boundary Verification</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="document-card">
+      <div class="document-details">
+        <div class="document-icon">
+          <i class="fas fa-gavel"></i>
+        </div>
+        <div class="document-info">
+          <div class="document-header">
+            <h3 class="document-title">Legal Heir Certificate Application</h3>
+            <a href="#" class="document-download">
+              <i class="fas fa-download"></i> Download
+            </a>
+          </div>
+          <div class="document-meta">
+            <div class="meta-item">
+              <i class="fas fa-file-pdf"></i> PDF (2.0 MB)
+            </div>
+            <div class="meta-item">
+              <i class="fas fa-calendar-alt"></i> Updated: Mar 2023
+            </div>
+            <div class="meta-item">
+              <i class="fas fa-download"></i> 8,763 downloads
+            </div>
+          </div>
+          <p class="document-description">
+            Application form for obtaining a Legal Heir Certificate, which is required for property transfer in case of inheritance. This document includes sections for details of the deceased property owner, list of legal heirs, their relationship with the deceased, and supporting documents to prove the relationship. Crucial for mutation proceedings in inheritance cases.
+          </p>
+          <div class="document-tags">
+            <span class="document-tag">Official Form</span>
+            <span class="document-tag">Inheritance</span>
+            <span class="document-tag">Succession</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="document-card">
+      <div class="document-details">
+        <div class="document-icon">
+          <i class="fas fa-scroll"></i>
+        </div>
+        <div class="document-info">
+          <div class="document-header">
+            <h3 class="document-title">Revenue Department Circular on Digital Land Records</h3>
+            <a href="#" class="document-download">
+              <i class="fas fa-download"></i> Download
+            </a>
+          </div>
+          <div class="document-meta">
+            <div class="meta-item">
+              <i class="fas fa-file-pdf"></i> PDF (3.2 MB)
+            </div>
+            <div class="meta-item">
+              <i class="fas fa-calendar-alt"></i> Updated: Apr 2023
+            </div>
+            <div class="meta-item">
+              <i class="fas fa-download"></i> 4,392 downloads
+            </div>
+          </div>
+          <p class="document-description">
+            Official circular from the Revenue Department of Maharashtra regarding the digitization of land records, their legal validity, and procedures for obtaining certified digital copies. The document covers the implementation schedule, authentication mechanisms, and public access protocols for the digital land record system throughout the state.
+          </p>
+          <div class="document-tags">
+            <span class="document-tag">Circular</span>
+            <span class="document-tag">Digital Records</span>
+            <span class="document-tag">Government Policy</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="document-card">
+      <div class="document-details">
+        <div class="document-icon">
+          <i class="fas fa-clipboard-check"></i>
+        </div>
+        <div class="document-info">
+          <div class="document-header">
+            <h3 class="document-title">Property Title Search Guide</h3>
+            <a href="#" class="document-download">
+              <i class="fas fa-download"></i> Download
+            </a>
+          </div>
+          <div class="document-meta">
+            <div class="meta-item">
+              <i class="fas fa-file-pdf"></i> PDF (4.8 MB)
+            </div>
+            <div class="meta-item">
+              <i class="fas fa-calendar-alt"></i> Updated: Feb 2023
+            </div>
+            <div class="meta-item">
+              <i class="fas fa-download"></i> 11,248 downloads
+            </div>
+          </div>
+          <p class="document-description">
+            Comprehensive guide on conducting property title searches in Maharashtra. This document explains how to verify property ownership history, check for encumbrances, confirm legal clearances, and ensure clean title. Includes specific instructions for searching records at various offices including Sub-Registrar's office, Municipal Corporation, and Talathi office, as well as online search methods.
+          </p>
+          <div class="document-tags">
+            <span class="document-tag">Guide</span>
+            <span class="document-tag">Title Search</span>
+            <span class="document-tag">Due Diligence</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4 data-translate="aboutUs">About Us</h4>
+        <p data-translate="aboutDescription">BHUMANDAL is the official platform for accessing and verifying property records across Maharashtra state. We're committed to bringing transparency and efficiency to land record management.</p>
+      </div>
+      
+      <div class="footer-section">
+        <h4 data-translate="quickLinks">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html" data-translate="propertySearch"><i class="fas fa-search"></i>Property Search</a></li>
+          <li><a href="documents.html" data-translate="support"><i class="fas fa-file-alt"></i>Support</a></li>
+          <li><a href="#about" data-translate="aboutService"><i class="fas fa-info-circle"></i>About Service</a></li>
+          <li><a href="#help" data-translate="helpSupport"><i class="fas fa-question-circle"></i>Help & Support</a></li>
+          <li><a href="#faq" data-translate="faqs"><i class="fas fa-clipboard-list"></i>FAQs</a></li>
+          <li><a href="#privacy" data-translate="privacyPolicy"><i class="fas fa-shield-alt"></i>Privacy Policy</a></li>
+          <li><a href="#terms" data-translate="termsOfUse"><i class="fas fa-file-contract"></i>Terms of Use</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h4 data-translate="contactInfo">Contact Info</h4>
+        <div class="footer-contact">
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span data-translate="address">Revenue Department, Maharashtra</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone-alt"></i>
+            <span data-translate="phone">Toll Free: 1800-123-1234</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <span data-translate="email">support@mahabhulekh.in</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-clock"></i>
+            <span data-translate="workingHours">Mon - Sat: 9:00 AM - 6:00 PM</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-section">
+        <h4 data-translate="connectWithUs">Connect With Us</h4>
+        <div class="social-links">
+          <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+        <h4 style="margin-top: 1.5rem;" data-translate="downloadApp">Download Our App</h4>
+        <div class="footer-contact">
+          <div class="contact-item">
+            <i class="fab fa-google-play"></i>
+            <a href="#" style="color: inherit;" data-translate="playStore">Get it on Play Store</a>
+          </div>
+          <div class="contact-item">
+            <i class="fab fa-apple"></i>
+            <a href="#" style="color: inherit;" data-translate="appStore">Download on App Store</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <div class="language-selector">
+        <select aria-label="Change Language" class="language-select">
+          <option value="en">English</option>
+          <option value="mr">मराठी</option>
+          <option value="hi">हिंदी</option>
+          <option value="gu">ગુજરાતી</option>
+        </select>
+      </div>
+      <p data-translate="copyright">© 2025 BHUMANDAL. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="translations.js"></script>
+  <script src="index-auth.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // Mobile menu toggle
+    document.addEventListener('DOMContentLoaded', function() {
+      const mobileToggle = document.getElementById('mobileToggle');
+      const navMenu = document.getElementById('navMenu');
+      
+      if (mobileToggle && navMenu) {
+        mobileToggle.addEventListener('click', function() {
+          navMenu.classList.toggle('active');
+          mobileToggle.classList.toggle('active');
+        });
+        
+        // Close menu when clicking on a link
+        const navLinks = navMenu.querySelectorAll('.nav-item');
+        navLinks.forEach(link => {
+          link.addEventListener('click', function() {
+            navMenu.classList.remove('active');
+            mobileToggle.classList.remove('active');
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html> 
